@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claude Implementation Partner | Free Diagnostic | CodeRoad</title>
+<meta name="description" content="Paying for Claude but not seeing the return? Anthropic-certified engineers find your top 3 gaps in a free 15-minute diagnostic. Book your Claude review.">
+<meta property="og:title" content="Claude Implementation Partner | Free Diagnostic | CodeRoad">
+<meta property="og:description" content="Paying for Claude but not seeing the return? Anthropic-certified engineers find your top 3 gaps in a free 15-minute diagnostic.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#090E14">
+<!-- <link rel="canonical" href="(client URL once live)"> -->
+<link rel="icon" href="assets/favicon-96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* CodeRoad Design System tokens (tokens.css, Oct 2026) */
+:root{
+  --cr-black:#090e14; --cr-gray-950:#0f141b; --cr-gray-900:#181e26; --cr-gray-750:#373f4a;
+  --cr-gray-600:#606975; --cr-gray-400:#7f8996; --cr-gray-300:#afb6c1; --cr-gray-150:#ebf0f4; --cr-white:#fff;
+  --cr-purple-300:#b367fd; --cr-purple-400:#9f32ff; --cr-purple-500:#930bf5; --cr-purple-700:#7106c2;
+  --cr-purple-alpha-08:rgba(147,11,245,.08); --cr-purple-alpha-15:rgba(147,11,245,.15); --cr-purple-alpha-25:rgba(147,11,245,.25);
+  --cr-gradient-velocity:linear-gradient(120deg,var(--cr-purple-700) 0%,var(--cr-purple-500) 45%,var(--cr-purple-300) 100%);
+  --cr-ease-velocity:cubic-bezier(.16,1,.3,1); --cr-fast:140ms; --cr-normal:240ms; --cr-slow:400ms;
+  --cr-shadow-lg:0 12px 40px rgba(0,0,0,.55);
+  --font-display:'Manrope','Aeonik',system-ui,sans-serif;
+  --font-body:'Inter','Aeonik',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --wrap:1200px; --gut:24px; --nav:72px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{scroll-padding-top:var(--nav)}
+body{background:var(--cr-black);color:var(--cr-white);font:400 16px/1.6 var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:var(--cr-purple-300);text-decoration:none}
+h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.wrap{width:min(100% - 2*var(--gut),var(--wrap));margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--cr-purple-300);outline-offset:3px;border-radius:4px}
+
+/* Skip link */
+.skip-link{position:absolute;left:var(--gut);top:-100px;z-index:100;background:var(--cr-purple-500);color:#fff;padding:12px 20px;border-radius:999px;font:700 14px var(--font-display)}
+.skip-link:focus{top:14px}
+
+/* Signature devices */
+.eyebrow{font:700 13px/1.2 var(--font-display);letter-spacing:.08em;text-transform:uppercase;color:var(--cr-purple-300)}
+.mono{font:500 12px/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--cr-purple-300)}
+.bar-top{position:relative;overflow:hidden}
+.bar-top::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--cr-purple-500)}
+.h2{font-weight:800;font-size:clamp(32px,3.8vw,48px);line-height:1.08;letter-spacing:-.02em}
+.lead{font-size:clamp(17px,1.5vw,19px);line-height:1.6;color:var(--cr-gray-300);max-width:62ch}
+.section{padding:clamp(88px,10vw,136px) 0;position:relative}
+.section--alt{background:var(--cr-gray-950);border-block:1px solid var(--cr-gray-750)}
+.glow{position:absolute;inset:0;pointer-events:none}
+.section-head{max-width:780px}
+.section-head .h2{margin-top:16px}
+.section-head .lead{margin-top:20px}
+
+/* Buttons (DS Button: pill, ALL-CAPS, tracked) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:14px 32px;border-radius:999px;border:1px solid transparent;
+  font:700 14px/1 var(--font-display);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;cursor:pointer;
+  transition:background var(--cr-fast) var(--cr-ease-velocity),border-color var(--cr-fast) var(--cr-ease-velocity),transform var(--cr-normal) var(--cr-ease-velocity)}
+.btn--primary{background:var(--cr-purple-500);color:#fff}
+.btn--primary:hover{background:var(--cr-purple-400);color:#fff;transform:translateY(-2px)}
+.btn--primary:active{background:var(--cr-purple-700);transform:translateY(0) scale(.98)}
+.btn--secondary{background:transparent;color:#fff;border-color:var(--cr-gray-750)}
+.btn--secondary:hover{border-color:var(--cr-purple-300);color:#fff;transform:translateY(-2px)}
+.btn--white{background:#fff;color:var(--cr-purple-700)}
+.btn--white:hover{background:var(--cr-gray-150);color:var(--cr-purple-700);transform:translateY(-2px)}
+.btn--white:active{transform:scale(.98)}
+.btn--lg{min-height:56px;padding:18px 40px;font-size:15px}
+.btn svg{width:18px;height:18px;transition:transform var(--cr-normal) var(--cr-ease-velocity)}
+.btn:hover svg{transform:translateX(3px)}
+.link{font:600 15px var(--font-body);color:var(--cr-purple-300);background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size var(--cr-normal) var(--cr-ease-velocity),color var(--cr-fast)}
+.link:hover{color:#fff;background-size:100% 1px}
+
+/* Nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;height:var(--nav);background:rgba(9,14,20,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(55,63,74,.6)}
+.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.nav__logo img{height:28px;width:auto}
+.nav__links{display:flex;align-items:center;gap:32px}
+.nav__links a:not(.btn){font:500 14px var(--font-body);color:var(--cr-gray-300);transition:color var(--cr-fast)}
+.nav__links a:not(.btn):hover{color:#fff}
+.nav .btn{min-height:44px;padding:12px 24px;font-size:13px}
+
+/* Hero */
+.hero{min-height:100svh;padding:calc(var(--nav) + clamp(48px,7vh,96px)) 0 clamp(48px,7vh,80px);display:flex;align-items:center;position:relative}
+.hero .glow{background:radial-gradient(55% 70% at 88% 0%,rgba(147,11,245,.24),transparent 62%)}
+.hero__grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(40px,5vw,80px);align-items:center;position:relative}
+.hero h1{margin-top:24px;font-weight:800;font-size:clamp(40px,5.4vw,72px);line-height:1.04;letter-spacing:-.025em}
+.hero h1 span{color:var(--cr-purple-300)}
+.hero__sub{margin-top:24px;font-size:clamp(18px,1.6vw,20px);line-height:1.6;color:var(--cr-gray-300);max-width:600px}
+.hero__actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:40px}
+.proof{background:var(--cr-gray-900);border:1px solid var(--cr-gray-750);border-radius:16px;padding:36px 32px 32px;box-shadow:var(--cr-shadow-lg)}
+.proof__context{margin-top:12px;font-size:15px;line-height:1.55;color:var(--cr-gray-300)}
+.proof__list{list-style:none;margin:28px 0 0;padding:0}
+.proof__list li{display:grid;grid-template-columns:132px 1fr;gap:16px;align-items:center;padding:20px 0;border-top:1px solid var(--cr-gray-750)}
+.proof__num{font:800 clamp(40px,3.6vw,52px)/1 var(--font-display);letter-spacing:-.03em;color:var(--cr-purple-300)}
+.proof__label{font:700 17px/1.35 var(--font-display);color:#fff}
+
+/* Gap */
+.gap__grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,6vw,96px);align-items:start}
+.gap__body{margin-top:24px;font-size:18px;line-height:1.65;color:var(--cr-gray-300)}
+.questions h3{font-weight:700;font-size:20px;color:#fff}
+.q-list{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px;counter-reset:q}
+.q-list li{counter-increment:q;display:grid;grid-template-columns:40px 1fr;gap:16px;align-items:start;background:var(--cr-gray-900);border:1px solid var(--cr-gray-750);border-left:4px solid var(--cr-purple-500);border-radius:0 8px 8px 0;padding:22px 24px;font-size:17px;line-height:1.5;color:#fff;transition:transform var(--cr-normal) var(--cr-ease-velocity),border-color var(--cr-normal)}
+.q-list li:hover{transform:translateY(-2px)}
+.q-list li::before{content:"0" counter(q);font:500 13px/1.8 var(--font-mono);color:var(--cr-purple-300)}
+.questions__close{margin-top:28px;font-size:17px;line-height:1.6;color:var(--cr-gray-300)}
+.questions .btn{margin-top:28px}
+
+/* Comparison */
+.compare{margin-top:56px;border:1px solid var(--cr-gray-750);border-radius:16px;overflow:hidden;background:var(--cr-gray-900)}
+.compare__row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.compare__row + .compare__row{border-top:1px solid var(--cr-gray-750)}
+.compare__cell{padding:24px 32px;display:flex;gap:14px;align-items:flex-start;font-size:16px;line-height:1.55}
+.compare__cell--stall{color:var(--cr-gray-300);border-right:1px solid var(--cr-gray-750)}
+.compare__cell--work{color:#fff;background:linear-gradient(90deg,var(--cr-purple-alpha-08),transparent 70%)}
+.compare__head .compare__cell{padding-block:20px;background:var(--cr-gray-950)}
+.compare__head .compare__cell--work{background:var(--cr-gray-950);box-shadow:inset 0 4px 0 var(--cr-purple-500)}
+.compare__cell svg{flex:none;width:20px;height:20px;margin-top:2px}
+.ico-stall{color:var(--cr-gray-600)}
+.ico-work{color:var(--cr-purple-300)}
+
+/* Diagnostic */
+#diagnostic .glow{background:radial-gradient(45% 50% at 0% 0%,rgba(147,11,245,.14),transparent 60%)}
+.diag__grid{margin-top:56px;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(40px,5vw,72px);align-items:start;position:relative}
+.timeline{list-style:none;margin:0;padding:0}
+.step{display:grid;grid-template-columns:64px minmax(0,1fr);gap:20px;padding-bottom:32px}
+.step:last-child{padding-bottom:0}
+.step__rail{display:flex;flex-direction:column;align-items:center}
+.step__dot{width:56px;height:56px;border-radius:999px;display:flex;align-items:center;justify-content:center;font:500 12px var(--font-mono);color:#fff;background:var(--cr-purple-alpha-25);border:1px solid var(--cr-purple-500)}
+.step--last .step__dot{background:var(--cr-purple-500)}
+.step--after .step__dot{background:transparent;border:1px dashed var(--cr-gray-600);color:var(--cr-gray-300)}
+.step__line{flex:1;width:1px;background:var(--cr-gray-750);margin-top:8px}
+.step h3{margin-top:14px;font-weight:700;font-size:20px;color:#fff}
+.step h3 small{font:500 13px var(--font-mono);letter-spacing:.06em;color:var(--cr-gray-400);margin-right:8px;text-transform:uppercase}
+.step p{margin-top:10px;font-size:16px;line-height:1.6;color:var(--cr-gray-300)}
+.six{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.six li{display:flex;gap:10px;align-items:baseline;padding:12px 14px;border-radius:8px;background:var(--cr-gray-900);border:1px solid var(--cr-gray-750);font-size:15px;line-height:1.4;color:#fff}
+.six li b{font:500 12px var(--font-mono);color:var(--cr-purple-300)}
+
+/* Form card */
+.form-card{background:var(--cr-gray-900);border:1px solid var(--cr-gray-750);border-radius:16px;box-shadow:var(--cr-shadow-lg)}
+.form{padding:clamp(24px,3vw,36px);display:grid;gap:18px}
+.form__title{font:800 24px/1.2 var(--font-display);letter-spacing:-.01em}
+.form__meta{margin-top:6px;font-size:14px;color:var(--cr-gray-400)}
+.field{display:grid;gap:8px}
+.field label,.field legend{font:600 14px/1.3 var(--font-body);color:var(--cr-gray-150);padding:0}
+.field .opt{font-weight:400;color:var(--cr-gray-400)}
+.field input[type=text],.field input[type=email],.field select,.field textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:4px;border:1px solid var(--cr-gray-750);background:var(--cr-gray-950);color:#fff;font:400 16px var(--font-body);transition:border-color var(--cr-fast)}
+.field textarea{min-height:96px;resize:vertical}
+.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23afb6c1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px}
+.field input:hover,.field select:hover,.field textarea:hover{border-color:var(--cr-gray-600)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--cr-purple-500);box-shadow:0 0 0 3px var(--cr-purple-alpha-25)}
+.field[aria-invalid] input,.field[aria-invalid] select{border-color:#ff6b7a}
+fieldset.field{border:0;margin:0;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--cr-gray-750);background:var(--cr-gray-950);font-size:14px;color:var(--cr-gray-300);transition:all var(--cr-fast)}
+.chip:hover span{border-color:var(--cr-gray-600);color:#fff}
+.chip input:checked + span{background:var(--cr-purple-alpha-15);border-color:var(--cr-purple-500);color:#fff}
+.chip input:focus-visible + span{outline:3px solid var(--cr-purple-300);outline-offset:2px}
+.field__error{font-size:13px;color:#ff8a96;min-height:0}
+.field__error:empty{display:none}
+.form .btn{width:100%}
+.form__status{font-size:14px;color:var(--cr-gray-300);min-height:1em}
+.form__status:empty{display:none}
+.form__note{font-size:13px;line-height:1.5;color:var(--cr-gray-400);text-align:center}
+.form-sent{padding:clamp(32px,4vw,48px);display:none;gap:14px}
+.form-card.is-sent .form{display:none}
+.form-card.is-sent .form-sent{display:grid}
+.form-sent h3{font-weight:800;font-size:24px}
+.form-sent p{color:var(--cr-gray-300)}
+
+/* Cost of waiting */
+.cost .glow{background:radial-gradient(50% 60% at 100% 100%,rgba(147,11,245,.16),transparent 62%)}
+.cost__grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,6vw,96px);align-items:start;position:relative}
+.cost__body{display:grid;gap:20px;font-size:18px;line-height:1.65;color:var(--cr-gray-300)}
+.cost__list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.cost__list li{padding:20px 0;border-top:1px solid var(--cr-gray-750);color:#fff;font-size:18px;line-height:1.55}
+.cost__list li:last-child{border-bottom:1px solid var(--cr-gray-750)}
+.cost__end{font:700 clamp(22px,2vw,26px)/1.35 var(--font-display);color:#fff;letter-spacing:-.01em}
+.cost__end span{color:var(--cr-purple-300)}
+
+/* Objections */
+.faq__grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(40px,6vw,96px);align-items:start}
+.faq{display:grid;gap:0}
+.faq__item{padding:28px 0;border-top:1px solid var(--cr-gray-750)}
+.faq__item:last-child{border-bottom:1px solid var(--cr-gray-750)}
+.faq__item h3{font-weight:700;font-size:20px;line-height:1.35;color:#fff}
+.faq__item p{margin-top:12px;font-size:16px;line-height:1.65;color:var(--cr-gray-300)}
+
+/* Why CodeRoad */
+.pillars{margin-top:56px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.pillar{background:var(--cr-gray-900);border:1px solid var(--cr-gray-750);border-radius:12px;padding:32px 24px 28px;display:flex;flex-direction:column;transition:transform var(--cr-normal) var(--cr-ease-velocity),border-color var(--cr-normal)}
+.pillar:hover{transform:translateY(-2px);border-color:var(--cr-gray-600)}
+.pillar__num{font:800 clamp(36px,3vw,44px)/1 var(--font-display);letter-spacing:-.03em;color:var(--cr-purple-300)}
+.pillar__foot{margin-top:auto;padding-top:24px;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.pillar__foot--stat{gap:12px}
+.pillar__unit{font-size:14px;color:var(--cr-gray-400)}
+.pill{display:inline-flex;align-items:center;padding:6px 12px;border-radius:999px;background:var(--cr-purple-alpha-15);border:1px solid rgba(147,11,245,.4);font:600 13px/1.2 var(--font-body);color:#fff}
+.pillar h3{margin-top:20px;font-weight:700;font-size:18px;line-height:1.3;color:#fff}
+.pillar p{margin-top:10px;font-size:15px;line-height:1.6;color:var(--cr-gray-300)}
+.tagline{margin-top:56px;font:800 clamp(24px,2.6vw,34px)/1.2 var(--font-display);letter-spacing:-.02em;color:var(--cr-gray-300)}
+.tagline span{color:#fff}
+
+/* Final CTA */
+.final{padding:clamp(72px,9vw,120px) 0}
+.cta-block{position:relative;border-radius:16px;background:var(--cr-gradient-velocity);padding:clamp(40px,6vw,80px);overflow:hidden;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:40px;align-items:end}
+.cta-block h2{font-weight:800;font-size:clamp(34px,4.4vw,56px);line-height:1.05;letter-spacing:-.025em;color:#fff}
+.cta-block p{margin-top:20px;font-size:18px;line-height:1.6;color:rgba(255,255,255,.92);max-width:56ch}
+.cta-block__act{justify-self:end}
+
+/* Footer */
+.footer{border-top:1px solid var(--cr-gray-750);padding:40px 0 48px}
+.footer .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between}
+.footer img{height:24px;width:auto}
+.footer__legal{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13px;color:var(--cr-gray-400)}
+
+/* Hero entrance (once on load) */
+@media (prefers-reduced-motion:no-preference){
+  [data-enter]>*{opacity:0;transform:translateY(16px);animation:enter var(--cr-slow) var(--cr-ease-velocity) forwards}
+  [data-enter]>*:nth-child(2){animation-delay:80ms}
+  [data-enter]>*:nth-child(3){animation-delay:160ms}
+  [data-enter]>*:nth-child(4){animation-delay:240ms}
+  .hero .proof{opacity:0;transform:translateY(24px);animation:enter 700ms var(--cr-ease-velocity) 260ms forwards}
+  @keyframes enter{to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Responsive */
+@media (max-width:1023px){
+  .hero__grid,.gap__grid,.diag__grid,.cost__grid,.faq__grid,.cta-block{grid-template-columns:1fr}
+  .pillars{grid-template-columns:1fr 1fr}
+  .cta-block__act{justify-self:start}
+  .nav__links a:not(.btn){display:none}
+  .hero{min-height:auto}
+}
+@media (max-width:639px){
+  :root{--nav:60px}
+  .nav__logo img{height:22px}
+  .nav .btn{padding:10px 16px;font-size:12px;min-height:44px}
+  .hero__actions .btn,.questions .btn,.cta-block .btn{width:100%}
+  .btn--lg{white-space:normal;text-align:center;line-height:1.25;padding-inline:24px}
+  .cta-block__act{justify-self:stretch}
+  .proof{padding:28px 20px 20px}
+  .proof__list li{grid-template-columns:96px 1fr}
+  .compare__row{grid-template-columns:1fr}
+  .compare__head{display:none}
+  .compare__cell{padding:18px 20px}
+  .compare__cell--stall{border-right:0;padding-bottom:6px;font-size:15px}
+  .compare__cell--work{padding-top:6px;background:none}
+  .compare__row{padding-block:6px}
+  .six{grid-template-columns:1fr}
+  .pillars{grid-template-columns:1fr}
+  .step{grid-template-columns:48px minmax(0,1fr);gap:16px}
+  .step__dot{width:48px;height:48px;font-size:11px}
+}
+</style>
+</head>
+<body>
+<!-- Built on the CodeRoad Design System (tokens, logo, Manrope/Inter, accent bar, pill buttons, velocity gradient on the CTA block).
+     Layout follows the system's PE Deal Teams Landing template. Proof section omitted per copy doc (proof strip in hero instead). -->
+<header class="nav">
+  <div class="wrap">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top" aria-label="CodeRoad home"><img src="assets/logo.png" alt="CodeRoad" width="176" height="28"></a>
+    <nav class="nav__links" aria-label="Page">
+      <a href="#gap">The gap</a>
+      <a href="#diagnostic">The diagnostic</a>
+      <a href="#questions">Questions</a>
+      <a href="#why">Why CodeRoad</a>
+      <a class="btn btn--primary" href="#book">Book my diagnostic</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="wrap hero__grid">
+      <div data-enter>
+        <p class="eyebrow">CodeRoad × Anthropic · Claude Code &amp; Claude API</p>
+        <h1 id="hero-title">Your Claude investment is already paid for. <span>Make it pay off.</span></h1>
+        <p class="hero__sub">Book 15 minutes with a certified CodeRoad engineer, and leave knowing where your Claude setup stands, what it could be delivering, and the first move to get there.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary btn--lg" href="#book">Book my 15-minute Claude Diagnostic
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="link" href="#diagnostic">See what you’ll get</a>
+        </div>
+      </div>
+      <aside class="proof bar-top" aria-label="Results from Claude Code in production">
+        <p class="mono">Claude Code in production</p>
+        <p class="proof__context">Results from putting Claude Code to work for one of the world’s largest used-vehicle marketplaces:</p>
+        <ul class="proof__list">
+          <li><span class="proof__num">4x</span><span class="proof__label">faster delivery</span></li>
+          <li><span class="proof__num">50%</span><span class="proof__label">higher engineering velocity</span></li>
+          <li><span class="proof__num">95%</span><span class="proof__label">fewer critical alerts</span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- The gap -->
+  <section class="section section--alt" id="gap" aria-labelledby="gap-title">
+    <div class="wrap gap__grid">
+      <div>
+        <h2 class="h2" id="gap-title">Access was the easy part.</h2>
+        <p class="gap__body">Getting Claude into your organization took a contract and a few API keys. Getting a return on it takes something else: Claude wired into your codebase, your pipelines, your data, and the way your team actually ships.</p>
+      </div>
+      <div class="questions">
+        <h3>Three questions for you:</h3>
+        <ol class="q-list">
+          <li>Has your release velocity changed since your team got Claude?</li>
+          <li>Is anything Claude-powered running in production, or is it still in a pilot?</li>
+          <li>Could you show your CFO what Claude has returned against what it costs?</li>
+        </ol>
+        <p class="questions__close">If any answer gives you pause, the 15-minute diagnostic will tell you why, and what to do first.</p>
+        <a class="btn btn--secondary" href="#book">Improve speed-to-impact</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- What getting it right looks like -->
+  <section class="section" id="right" aria-labelledby="right-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="h2" id="right-title" style="margin-top:0">Same Claude. <em>Very</em> different results.</h2>
+        <p class="lead">The difference between a Claude subscription and a Claude return is rarely the model. It’s the system built around it.</p>
+      </div>
+      <div class="compare" role="table" aria-label="Where Claude stalls versus what it looks like when it’s working">
+        <div class="compare__row compare__head" role="row">
+          <div class="compare__cell compare__cell--stall mono" role="columnheader" style="color:var(--cr-gray-400)">Where it usually stalls</div>
+          <div class="compare__cell compare__cell--work mono" role="columnheader">What it looks like when it’s working</div>
+        </div>
+        <div class="compare__row" role="row">
+          <div class="compare__cell compare__cell--stall" role="cell"><svg class="ico-stall" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>Claude Code used ad hoc, engineer by engineer</div>
+          <div class="compare__cell compare__cell--work" role="cell"><svg class="ico-work" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Claude Code built into a spec-driven delivery workflow the whole team runs</div>
+        </div>
+        <div class="compare__row" role="row">
+          <div class="compare__cell compare__cell--stall" role="cell"><svg class="ico-stall" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>Prototypes that can’t reach production</div>
+          <div class="compare__cell compare__cell--work" role="cell"><svg class="ico-work" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Integrations, evaluation suites, and approval points that let features ship</div>
+        </div>
+        <div class="compare__row" role="row">
+          <div class="compare__cell compare__cell--stall" role="cell"><svg class="ico-stall" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>Token spend nobody can explain</div>
+          <div class="compare__cell compare__cell--work" role="cell"><svg class="ico-work" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Routing and caching decisions that match spend to the work</div>
+        </div>
+        <div class="compare__row" role="row">
+          <div class="compare__cell compare__cell--stall" role="cell"><svg class="ico-stall" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>Security and data questions that stop the project</div>
+          <div class="compare__cell compare__cell--work" role="cell"><svg class="ico-work" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Access controls and zero-data-retention boundaries designed in from day one</div>
+        </div>
+        <div class="compare__row" role="row">
+          <div class="compare__cell compare__cell--stall" role="cell"><svg class="ico-stall" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>No way to tell if Claude is speeding anything up</div>
+          <div class="compare__cell compare__cell--work" role="cell"><svg class="ico-work" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Cycle time, release frequency, and defect rates tracked before and after, so the lift is visible</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The diagnostic + form -->
+  <section class="section section--alt" id="diagnostic" aria-labelledby="diag-title">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="wrap" style="position:relative">
+      <div class="section-head">
+        <p class="eyebrow">The diagnostic</p>
+        <h2 class="h2" id="diag-title">Are you getting everything out of Claude? Find out in 15 minutes.</h2>
+        <p class="lead">A focused working session with CodeRoad’s VP of Engineering and Senior AI Manager. You’ll walk away with your three biggest gaps and a clear first move.</p>
+      </div>
+      <div class="diag__grid">
+        <ol class="timeline">
+          <li class="step">
+            <div class="step__rail"><span class="step__dot">0–5</span><span class="step__line"></span></div>
+            <div><h3><small>Minutes 0–5</small>Your setup</h3>
+              <p>You walk us through your Claude footprint. That includes which products you use (Claude Code, the API, team seats), what’s in production, what’s stuck in a pilot, and who owns it.</p></div>
+          </li>
+          <li class="step">
+            <div class="step__rail"><span class="step__dot">5–10</span><span class="step__line"></span></div>
+            <div><h3><small>Minutes 5–10</small>The scorecard</h3>
+              <p>We check your setup against the six places Claude investments usually stall:</p>
+              <ol class="six">
+                <li><b>01</b>Delivery workflow: how Claude Code fits into how your team ships</li>
+                <li><b>02</b>Context and data access</li>
+                <li><b>03</b>System integrations</li>
+                <li><b>04</b>Evaluation and testing</li>
+                <li><b>05</b>Token economics</li>
+                <li><b>06</b>Security and governance</li>
+              </ol></div>
+          </li>
+          <li class="step step--last">
+            <div class="step__rail"><span class="step__dot">10–15</span><span class="step__line"></span></div>
+            <div><h3><small>Minutes 10–15</small>Your next move</h3>
+              <p>You leave with your top three gaps, what closing each one would unlock in time and spend, and the first step we’d take. That step might be one your team can handle on its own. If so, we’ll tell you.</p></div>
+          </li>
+          <li class="step step--after">
+            <div class="step__rail"><span class="step__dot">+1 day</span></div>
+            <div><h3>After the call</h3>
+              <p>You get a one-page Claude Utilization Scorecard within one business day.</p></div>
+          </li>
+        </ol>
+
+        <div class="form-card bar-top" id="book">
+          <!-- FORM: no endpoint supplied yet. Set data-endpoint to the client's form service (e.g. HubSpot) to enable in-page confirmation.
+               Until then the form falls back to the mailto stand-in in action. -->
+          <form class="form" action="mailto:diagnostic@coderoad.example" method="post" enctype="text/plain" data-endpoint="" novalidate>
+            <div>
+              <h3 class="form__title">Book your Claude Diagnostic</h3>
+              <p class="form__meta">15 minutes · Free · With CodeRoad’s VP of Engineering and Senior AI Manager</p>
+            </div>
+            <div class="field">
+              <label for="f-name">Full name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+              <p class="field__error" id="e-name"></p>
+            </div>
+            <div class="field">
+              <label for="f-email">Work email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email">
+              <p class="field__error" id="e-email"></p>
+            </div>
+            <div class="field">
+              <label for="f-company">Company</label>
+              <input id="f-company" name="company" type="text" autocomplete="organization" required aria-describedby="e-company">
+              <p class="field__error" id="e-company"></p>
+            </div>
+            <div class="field">
+              <label for="f-role">Role</label>
+              <select id="f-role" name="role" required aria-describedby="e-role">
+                <option value="">Choose your role</option>
+                <option>CTO</option><option>VP Engineering</option><option>VP Product</option>
+                <option>Head of AI</option><option>Engineering Manager</option><option>Other</option>
+              </select>
+              <p class="field__error" id="e-role"></p>
+            </div>
+            <fieldset class="field">
+              <legend>Which Claude products do you use? <span class="opt">Pick any</span></legend>
+              <div class="chips">
+                <label class="chip"><input type="checkbox" name="products" value="Claude Code"><span>Claude Code</span></label>
+                <label class="chip"><input type="checkbox" name="products" value="Claude API"><span>Claude API</span></label>
+                <label class="chip"><input type="checkbox" name="products" value="Claude Team or Enterprise seats"><span>Claude Team or Enterprise seats</span></label>
+                <label class="chip"><input type="checkbox" name="products" value="Claude via AWS Bedrock or Google Vertex AI"><span>Claude via AWS Bedrock or Google Vertex AI</span></label>
+                <label class="chip"><input type="checkbox" name="products" value="Not sure"><span>Not sure</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="field" aria-describedby="e-stage">
+              <legend>Where is Claude today?</legend>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="stage" value="Exploring" required><span>Exploring</span></label>
+                <label class="chip"><input type="radio" name="stage" value="In a pilot"><span>In a pilot</span></label>
+                <label class="chip"><input type="radio" name="stage" value="Partly in production"><span>Partly in production</span></label>
+                <label class="chip"><input type="radio" name="stage" value="Scaling across teams"><span>Scaling across teams</span></label>
+              </div>
+              <p class="field__error" id="e-stage"></p>
+            </fieldset>
+            <div class="field">
+              <label for="f-wish">What’s the one thing you most want Claude to do that it isn’t doing yet? <span class="opt">Optional</span></label>
+              <textarea id="f-wish" name="wish" rows="3"></textarea>
+            </div>
+            <button class="btn btn--primary btn--lg" type="submit">Book my diagnostic</button>
+            <p class="form__status" role="status" data-form-status></p>
+            <p class="form__note">Your one-page Claude Utilization Scorecard arrives within one business day of the call.</p>
+          </form>
+          <div class="form-sent" tabindex="-1">
+            <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#b367fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>
+            <h3>Your diagnostic request is in.</h3>
+            <p>We’ll follow up to confirm a time for your 15-minute Claude Diagnostic.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The cost of waiting -->
+  <section class="section cost" id="cost" aria-labelledby="cost-title">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="wrap cost__grid">
+      <div>
+        <h2 class="h2" id="cost-title">The cost of waiting</h2>
+        <p class="gap__body">You’re paying for Claude every month whether or not it moves the roadmap. So the real cost of an underused setup isn’t the license. It’s everything the license was supposed to buy.</p>
+      </div>
+      <div class="cost__body">
+        <ul class="cost__list">
+          <li>It’s engineering hours spent maintaining a pilot instead of shipping it.</li>
+          <li>It’s features that take a quarter when they could take weeks.</li>
+          <li>And it’s the ground your competitors gain while their Claude investment is already in production.</li>
+        </ul>
+        <p class="cost__end">Getting it right means the money you’ve already spent <span>starts working.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Objections -->
+  <section class="section section--alt" id="questions" aria-labelledby="faq-title">
+    <div class="wrap faq__grid">
+      <div>
+        <h2 class="h2" id="faq-title">What you’re probably thinking.</h2>
+      </div>
+      <div class="faq">
+        <div class="faq__item">
+          <h3>“Can’t my team just figure this out?”</h3>
+          <p>They can. The real question is what it costs them to learn. Your engineers are already carrying the roadmap. Building production Claude systems means making architecture, evaluation, and governance decisions for the first time, on your live systems. We’ve already made those decisions on other teams’ systems. We work inside your team, leave the patterns behind, and everything we build is yours.</p>
+        </div>
+        <div class="faq__item">
+          <h3>“Why not just ask our Anthropic account team?”</h3>
+          <p>You should, and you should keep asking. Nobody knows Claude better than Anthropic. Their focus is the platform. Ours is your stack: your repositories, your pipelines, your data, and your release process. That’s where a Claude investment pays off or doesn’t. We’re the engineering team that makes the platform work inside your environment, and the two roles fit together.</p>
+        </div>
+        <div class="faq__item">
+          <h3>“We’ve already spent a lot on Claude. Why spend more?”</h3>
+          <p>That’s exactly why the diagnostic is worth 15 minutes. What you’ve already spent only pays off if Claude changes how your team delivers. The diagnostic is free. If your setup is already solid, we’ll tell you. If it isn’t, you’ll know where the return is hiding before you spend another dollar.</p>
+        </div>
+        <div class="faq__item">
+          <h3>“Is our code and data safe?”</h3>
+          <p>Yes. We design access controls and zero-data-retention boundaries from day one, so your proprietary data isn’t stored by third parties or used for model training. You keep 100% ownership of all code, prompts, and architecture we build together.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why CodeRoad -->
+  <section class="section" id="why" aria-labelledby="why-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Your technology execution partner</p>
+        <h2 class="h2" id="why-title">Anthropic provides the intelligence. We make it pay off.</h2>
+        <p class="lead">CodeRoad is the Technology Execution Partner that helps engineering organizations get full value from the technology they’ve already chosen. With Claude, that means turning access into delivery your business can measure.</p>
+      </div>
+      <div class="pillars">
+        <article class="pillar bar-top">
+          <p class="mono">01</p>
+          <h3>Anthropic-certified engineers.</h3>
+          <p>Our engineers build with Claude Code and the Claude API on real production systems, not just in demos.</p>
+          <div class="pillar__foot"><span class="pill">Claude Code</span><span class="pill">Claude API</span></div>
+        </article>
+        <article class="pillar bar-top">
+          <p class="mono">02</p>
+          <h3>A delivery method, not improvisation.</h3>
+          <p>Every engagement runs on Velocity-as-a-Service™, our execution framework for moving from bounded pilot to production with clear checkpoints along the way.</p>
+          <div class="pillar__foot"><span class="pill">Velocity-as-a-Service™</span></div>
+        </article>
+        <article class="pillar bar-top">
+          <p class="mono">03</p>
+          <h3>Teams that work like yours.</h3>
+          <p>Velocity Studios are dedicated engineering teams across 14 Latin American countries. They’re English-fluent, they work in U.S. time zones, and they plug into your Jira, GitHub, and standups from day one.</p>
+          <div class="pillar__foot pillar__foot--stat"><span class="pillar__num">14</span><span class="pillar__unit">countries, U.S. time zones</span></div>
+        </article>
+        <article class="pillar bar-top">
+          <p class="mono">04</p>
+          <h3>Partners for the long run.</h3>
+          <p>Since 2002, we’ve delivered for startups through Fortune 100 enterprises, with a 4.8/5 client rating and 80% of clients staying five years or more.</p>
+          <div class="pillar__foot pillar__foot--stat"><span class="pillar__num">4.8/5</span><span class="pillar__unit">client rating</span></div>
+        </article>
+      </div>
+      <p class="tagline"><span>Build faster.</span> Operate smarter. Scale leaner.</p>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="final" aria-labelledby="final-title">
+    <div class="wrap">
+      <div class="cta-block">
+        <div>
+          <h2 id="final-title">You have Claude. Now put it to work.</h2>
+          <p>Most teams are paying for Claude faster than it’s paying them back. CodeRoad’s Anthropic-certified engineers turn Claude into a delivery engine that ships in weeks, not quarters, and earns a return your board can see.</p>
+        </div>
+        <div class="cta-block__act">
+          <a class="btn btn--white btn--lg" href="#book">Book my diagnostic
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <a href="#top" aria-label="CodeRoad, back to top"><img src="assets/logo.png" alt="CodeRoad" width="151" height="24"></a>
+    <div class="footer__legal">
+      <span>© 2026 CodeRoad</span>
+      <span>Claude and Anthropic are trademarks of Anthropic, PBC.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const form = document.querySelector('.form');
+  const card = document.querySelector('.form-card');
+  const status = form.querySelector('[data-form-status]');
+  const msgs = {
+    name: 'Write your full name',
+    email: 'Write a work email with an @',
+    company: 'Write your company name',
+    role: 'Choose your role',
+    stage: 'Choose where Claude is today'
+  };
+  const setErr = (key, el, text) => {
+    const box = document.getElementById('e-' + key);
+    if (box) box.textContent = text || '';
+    const field = el.closest('.field');
+    if (text) { field.setAttribute('aria-invalid', 'true'); } else { field.removeAttribute('aria-invalid'); }
+  };
+  form.addEventListener('submit', async (e) => {
+    const bad = [];
+    for (const key of ['name', 'email', 'company', 'role']) {
+      const el = form.elements[key];
+      const ok = el.value.trim() && (key !== 'email' || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value.trim()));
+      setErr(key, el, ok ? '' : msgs[key]);
+      if (!ok) bad.push(el);
+    }
+    const stage = form.querySelector('input[name=stage]');
+    const stageOk = !!form.querySelector('input[name=stage]:checked');
+    setErr('stage', stage, stageOk ? '' : msgs.stage);
+    if (!stageOk) bad.push(stage);
+    if (bad.length) {
+      e.preventDefault();
+      status.textContent = bad.length === 1 ? '1 field needs a fix.' : bad.length + ' fields need a fix.';
+      bad[0].focus();
+      return;
+    }
+    const endpoint = form.dataset.endpoint;
+    if (!endpoint) { status.textContent = ''; return; } // mailto stand-in: let the browser handle it
+    e.preventDefault();
+    const timer = setTimeout(() => status.textContent = 'Sending', 300);
+    try {
+      const res = await fetch(endpoint, { method: 'POST', body: new FormData(form) });
+      clearTimeout(timer);
+      if (!res.ok) throw new Error(res.status);
+      card.classList.add('is-sent');
+      card.querySelector('.form-sent').focus();
+    } catch (err) {
+      clearTimeout(timer);
+      status.textContent = 'That didn’t send. Your answers are still here, so try again in a moment.';
+    }
+  });
+})();
+</script>
+</body>
+</html>
